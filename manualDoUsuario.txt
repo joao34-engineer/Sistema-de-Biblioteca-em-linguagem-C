@@ -1,0 +1,694 @@
+# 📚 Manual do Usuário - Sistema de Biblioteca
+
+## 📋 Índice
+
+1. [Introdução](#introdução)
+2. [Como Iniciar o Sistema](#como-iniciar-o-sistema)
+3. [Menu Principal](#menu-principal)
+4. [Funcionalidades](#funcionalidades)
+   - [1. Cadastrar Livro](#1-cadastrar-livro)
+   - [2. Cadastrar Usuário](#2-cadastrar-usuário)
+   - [3. Realizar Empréstimo](#3-realizar-empréstimo)
+   - [4. Realizar Devolução](#4-realizar-devolução)
+   - [5. Listar Livros Disponíveis](#5-listar-livros-disponíveis)
+   - [6. Listar Empréstimos Ativos](#6-listar-empréstimos-ativos)
+   - [7. Livros Mais Emprestados](#7-livros-mais-emprestados)
+   - [8. Renovar Empréstimo](#8-renovar-empréstimo)
+   - [9. Pesquisar Livro por Código](#9-pesquisar-livro-por-código)
+   - [10. Pesquisar Livro por Título](#10-pesquisar-livro-por-título)
+   - [11. Pesquisar Livro por Autor](#11-pesquisar-livro-por-autor)
+   - [12. Pesquisar Usuário por Matrícula](#12-pesquisar-usuário-por-matrícula)
+5. [Perguntas Frequentes (FAQ)](#perguntas-frequentes-faq)
+6. [Solução de Problemas](#solução-de-problemas)
+
+---
+
+## 🎯 Introdução
+
+Bem-vindo ao **Sistema de Biblioteca**! Este sistema foi desenvolvido para gerenciar o acervo de livros, cadastro de usuários, empréstimos e devoluções de forma simples e eficiente.
+
+### Recursos Principais:
+
+- ✅ Cadastro de livros com validação de duplicatas
+- ✅ Cadastro automático de usuários com matrícula gerada
+- ✅ Sistema de empréstimo com prazo de 7 dias
+- ✅ Controle de devoluções com cálculo de atraso
+- ✅ Renovação de empréstimos (desde que não estejam atrasados)
+- ✅ Relatórios de livros mais emprestados
+- ✅ Pesquisa avançada por código, título ou autor
+
+---
+
+## 🚀 Como Iniciar o Sistema
+
+### Compilação:
+
+```bash
+gcc MAPAbiblioteca.c -o MAPAbiblioteca 
+```
+
+### Execução:
+
+```bash
+./MAPAbiblioteca
+```
+
+O sistema exibirá um banner de boas-vindas e o menu principal.
+
+---
+
+## 📱 Menu Principal
+
+```
+╔════════════════════════════════════════════════╗
+║        📚 SISTEMA DE BIBLIOTECA 📚           ║
+╠════════════════════════════════════════════════╣
+║  1  ➜ Cadastrar Livro                        ║
+║  2  ➜ Cadastrar Usuario                      ║
+║  3  ➜ Realizar Emprestimo                    ║
+║  4  ➜ Realizar Devolucao                     ║
+║  5  ➜ Listar Livros Disponiveis              ║
+║  6  ➜ Listar Emprestimos Ativos              ║
+║  7  ➜ Livros Mais Emprestados                ║
+║  8  ➜ Renovar Emprestimo                     ║
+║  9  ➜ Pesquisar Livro por Codigo             ║
+║  10 ➜ Pesquisar Livro por Titulo             ║
+║  11 ➜ Pesquisar Livro por Autor              ║
+║  12 ➜ Pesquisar Usuario por Matricula        ║
+║  0  ➜ Sair                                   ║
+╚════════════════════════════════════════════════╝
+```
+
+Para selecionar uma opção, digite o número correspondente e pressione **ENTER**.
+
+---
+
+## 📖 Funcionalidades
+
+### 1. Cadastrar Livro
+
+**Como usar:**
+
+1. Selecione a opção **1** no menu principal
+2. Informe quantos livros deseja cadastrar
+3. Para cada livro, digite:
+   - **Código**: Número único de identificação (não pode ser duplicado)
+   - **Título**: Nome completo do livro
+   - **Autor**: Nome do autor
+   - **Editora**: Nome da editora
+   - **Ano de Publicação**: Ano em que o livro foi publicado
+   - **Número de Exemplares**: Quantidade disponível para empréstimo
+
+**⚠️ Validações:**
+
+- O sistema verifica se o código já existe
+- O sistema verifica se o título já está cadastrado
+- Se encontrar um livro com mesmo título e autor, pergunta se deseja cadastrar mesmo assim
+- Durante a sessão, não permite duplicatas de código ou título mesmo antes de salvar
+
+**Exemplo:**
+
+```
+Quantos livros deseja cadastrar? 2
+
+--- Livro 1/2 ---
+Digite o codigo do livro: 101
+Digite o titulo do livro: 1984
+Digite o autor do livro: George Orwell
+Digite a editora do livro: Companhia das Letras
+Digite o ano de publicacao do livro: 1949
+Digite o numero de exemplares disponiveis: 3
+
+✓ LIVRO CADASTRADO COM SUCESSO!
+
+--- Livro 2/2 ---
+[... continua ...]
+```
+
+---
+
+### 2. Cadastrar Usuário
+
+**Como usar:**
+
+1. Selecione a opção **2** no menu principal
+2. Informe quantos usuários deseja cadastrar
+3. Para cada usuário, digite:
+   - **Nome Completo**: Nome completo do usuário
+   - **Curso**: Curso que o usuário está matriculado
+   - **Telefone**: Número de telefone para contato
+
+**📝 Observações:**
+
+- A **matrícula** é gerada automaticamente pelo sistema (começa em 1000)
+- A **data de cadastro** é registrada automaticamente
+- Formato da matrícula: 1000, 1001, 1002, etc.
+
+**Exemplo:**
+
+```
+quantos usuarios deseja cadastrar? 1
+
+┌─────────────────────────────────────┐
+│       👤 USUÁRIO #1                 │
+└─────────────────────────────────────┘
+Matricula gerada: 1000
+digite o nome completo: João Silva
+digite o curso: Engenharia de Software
+Digite o telefone: (11) 98765-4321
+
+Usuario cadastrado com sucesso
+```
+
+---
+
+### 3. Realizar Empréstimo
+
+**Como usar:**
+
+1. Selecione a opção **3** no menu principal
+2. Escolha o método de busca:
+   - **1** - Buscar por Autor
+   - **2** - Buscar por Título
+   - **3** - Buscar por Código
+   - **4** - Listar livros disponíveis
+   - **5** - Voltar ao menu principal
+3. Digite o termo de busca correspondente
+4. Se o livro for encontrado e estiver disponível, digite a **matrícula do usuário**
+5. O sistema confirmará o empréstimo com código e data de devolução
+
+**⚠️ Validações:**
+
+- Livro deve existir no sistema
+- Livro deve ter exemplares disponíveis
+- Usuário deve estar cadastrado (matrícula válida)
+- Prazo de devolução: **7 dias** a partir da data do empréstimo
+
+**Exemplo:**
+
+```
+╔════════════════════════════════════════╗
+║  📖 SISTEMA DE EMPRÉSTIMO DE LIVROS   ║
+╚════════════════════════════════════════╝
+Realize a busca para emprestimo por autor, titulo ou codigo
+1 - Buscar por Autor
+2 - Buscar por Titulo
+3 - Buscar por Codigo
+4 - Listar livros disponiveis
+5 - Voltar ao menu principal
+Opcao: 2
+
+Digite o titulo: 1984
+
+╔════════════════════════════════════════════════════╗
+║          📚 LIVRO ENCONTRADO 📚                    ║
+╠════════════════════════════════════════════════════╣
+║ [Código]...........  101                           ║
+║ [Título]...........  1984                          ║
+║ [Autor]............  George Orwell                 ║
+║ [Ano Publicação]...  1949                          ║
+║ [Exemplares].......  3                             ║
+╚════════════════════════════════════════════════════╝
+
+Digite a matricula do aluno: 1000
+
+┌────────────────────────────────────────────┐
+│  ✓ EMPRÉSTIMO REALIZADO COM SUCESSO!      │
+├────────────────────────────────────────────┤
+│ [Código Empréstimo]  1000                  │
+│ [Data Devolução].....  14/12/2025          │
+└────────────────────────────────────────────┘
+```
+
+---
+
+### 4. Realizar Devolução
+
+**Como usar:**
+
+1. Selecione a opção **4** no menu principal
+2. Digite o **código do empréstimo** (fornecido no momento do empréstimo)
+3. Revise as informações do empréstimo
+4. O sistema mostrará se há atraso
+5. Confirme a devolução digitando **sim** ou **nao**
+
+**📊 Cálculo de Atraso:**
+
+- **Dias de atraso > 0**: Livro está atrasado
+- **Dias de atraso = 0**: Último dia para devolução
+- **Dias de atraso < 0**: Devolução dentro do prazo
+
+**Exemplo:**
+
+```
+╔════════════════════════════════════════╗
+║      📥 SISTEMA DE DEVOLUÇÃO 📥       ║
+╚════════════════════════════════════════╝
+Digite o codigo do emprestimo: 1000
+
+┌─────────────────────────────────────────┐
+│   📋 INFORMAÇÕES DO EMPRÉSTIMO         │
+├─────────────────────────────────────────┤
+│ [Código Empréstimo]  1000               │
+│ [Livro]..............  1984             │
+│ [Data Empréstimo]....  07/12/2025      │
+│ [Data Devolução].....  14/12/2025      │
+│ [Matrícula Usuário]..  1000             │
+└─────────────────────────────────────────┘
+
+[OK] Devolucao dentro do prazo
+
+Confirma a devolução ? (sim / nao): sim
+
+Livro atualizado com sucesso!
+Livro devolvido com sucesso
+```
+
+---
+
+### 5. Listar Livros Disponíveis
+
+**Como usar:**
+
+1. Selecione a opção **5** no menu principal
+2. O sistema exibirá todos os livros com status "DISPONIVEL"
+
+**📋 Informações exibidas:**
+
+- Código do livro
+- Título
+- Autor
+- Quantidade de exemplares disponíveis
+
+**Exemplo:**
+
+```
+╔══════════════════════════════════════════════════╗
+║        📚 LIVROS DISPONÍVEIS 📚                  ║
+╚══════════════════════════════════════════════════╝
+
+ 1. [Cód: 101] 1984
+    ├─ Autor: George Orwell
+    └─ Exemplares: 2 disponíveis
+
+ 2. [Cód: 102] O Senhor dos Anéis
+    ├─ Autor: J.R.R. Tolkien
+    └─ Exemplares: 5 disponíveis
+```
+
+---
+
+### 6. Listar Empréstimos Ativos
+
+**Como usar:**
+
+1. Selecione a opção **6** no menu principal
+2. O sistema exibirá todos os empréstimos com status "ATIVO"
+
+**📋 Informações exibidas:**
+
+- Código do empréstimo
+- Código e título do livro
+- Matrícula do usuário
+- Data do empréstimo
+- Data prevista de devolução
+
+**Exemplo:**
+
+```
+╔════════════════════════════════════════════════════╗
+║         📋 EMPRÉSTIMOS ATIVOS 📋                  ║
+╚════════════════════════════════════════════════════╝
+
+┌────────────────────────────────────────────────┐
+│ #1                                             │
+├────────────────────────────────────────────────┤
+│ [Cód. Empréstimo].  1000                       │
+│ [Livro]............  [101] 1984                │
+│ [Matrícula]........  1000                      │
+│ [Data Empréstimo]..  07/12/2025                │
+│ [Prev. Devolução]..  14/12/2025                │
+└────────────────────────────────────────────────┘
+
+Total de emprestimos ativos: 1
+```
+
+---
+
+### 7. Livros Mais Emprestados
+
+**Como usar:**
+
+1. Selecione a opção **7** no menu principal
+2. O sistema exibirá um ranking dos livros mais emprestados
+
+**📊 Informações exibidas:**
+
+- Posição no ranking
+- Código do livro
+- Título
+- Autor
+- Total de empréstimos (histórico completo)
+
+**Exemplo:**
+
+```
+╔══════════════════════════════════════════════════╗
+║         📊 LIVROS MAIS EMPRESTADOS 📊          ║
+╚══════════════════════════════════════════════════╝
+
+ 1. [Cód: 101] 1984
+    ├─ Autor: George Orwell
+    └─ Total de empréstimos: 15
+
+ 2. [Cód: 103] Harry Potter
+    ├─ Autor: J.K. Rowling
+    └─ Total de empréstimos: 12
+
+ 3. [Cód: 102] O Senhor dos Anéis
+    ├─ Autor: J.R.R. Tolkien
+    └─ Total de empréstimos: 8
+```
+
+---
+
+### 8. Renovar Empréstimo
+
+**Como usar:**
+
+1. Selecione a opção **8** no menu principal
+2. Digite o **código do empréstimo**
+3. O sistema verificará se a renovação é possível
+4. Revise as informações e a nova data de devolução
+5. Confirme digitando **sim** ou **nao**
+
+**⚠️ Regras para Renovação:**
+
+- ✅ Empréstimo deve estar com status "ATIVO"
+- ✅ Empréstimo **NÃO** pode estar atrasado
+- ✅ A renovação adiciona **+7 dias** à data de devolução atual
+- ❌ Livros já devolvidos não podem ser renovados
+- ❌ Empréstimos atrasados precisam ser devolvidos e feito novo empréstimo
+
+**Exemplo:**
+
+```
+Digite o codigo do emprestimo: 1000
+
+╔════════════════════════════════════════════════════╗
+║        🔄 RENOVAÇÃO DE EMPRÉSTIMO 🔄               ║
+╠════════════════════════════════════════════════════╣
+║ [Código].............  1000                        ║
+║ [Livro]..............  1984                        ║
+║ [Matrícula]..........  1000                        ║
+║ [Data Empréstimo]....  07/12/2025                 ║
+║ [Data Devolução].....  14/12/2025                 ║
+╠════════════════════════════════════════════════════╣
+║ ➜ NOVA DATA: 21/12/2025                           ║
+╚════════════════════════════════════════════════════╝
+
+Confirma a renovacao? (sim / nao): sim
+
+[SUCESSO] Emprestimo renovado com sucesso!
+```
+
+---
+
+### 9. Pesquisar Livro por Código
+
+**Como usar:**
+
+1. Selecione a opção **9** no menu principal
+2. Digite o **código do livro**
+3. O sistema exibirá todas as informações do livro
+
+**📋 Informações exibidas:**
+
+- Código
+- Título
+- Autor
+- Editora
+- Ano de publicação
+- Exemplares disponíveis
+- Status (DISPONIVEL/INDISPONIVEL)
+
+**Exemplo:**
+
+```
+Digite o codigo do livro: 101
+
+=== Livro Encontrado ===
+Codigo: 101
+Titulo: 1984
+Autor: George Orwell
+Editora: Companhia das Letras
+Ano: 1949
+Exemplares: 2
+Status: DISPONIVEL
+```
+
+---
+
+### 10. Pesquisar Livro por Título
+
+**Como usar:**
+
+1. Selecione a opção **10** no menu principal
+2. Digite o **título do livro** (busca exata)
+3. O sistema exibirá as informações do livro
+
+**💡 Dica:**
+
+- A busca é **case-sensitive** (diferencia maiúsculas e minúsculas)
+- Digite o título **exatamente** como foi cadastrado
+
+**Exemplo:**
+
+```
+Digite o titulo do livro: 1984
+
+=== Livro Encontrado ===
+Codigo: 101
+Titulo: 1984
+Autor: George Orwell
+Editora: Companhia das Letras
+Ano: 1949
+Exemplares: 2
+Status: DISPONIVEL
+```
+
+---
+
+### 11. Pesquisar Livro por Autor
+
+**Como usar:**
+
+1. Selecione a opção **11** no menu principal
+2. Digite o **nome do autor** (busca exata)
+3. O sistema exibirá o **primeiro livro** encontrado deste autor
+
+**💡 Dica:**
+
+- Se houver múltiplos livros do mesmo autor, apenas o primeiro será exibido
+- Para ver todos, use a opção de listar livros disponíveis
+
+**Exemplo:**
+
+```
+Digite o autor do livro: George Orwell
+
+=== Livro Encontrado ===
+Codigo: 101
+Titulo: 1984
+Autor: George Orwell
+Editora: Companhia das Letras
+Ano: 1949
+Exemplares: 2
+Status: DISPONIVEL
+```
+
+---
+
+### 12. Pesquisar Usuário por Matrícula
+
+**Como usar:**
+
+1. Selecione a opção **12** no menu principal
+2. Digite a **matrícula do usuário**
+3. O sistema exibirá todas as informações do usuário
+
+**📋 Informações exibidas:**
+
+- Matrícula
+- Nome completo
+- Curso
+- Telefone
+- Data de cadastro
+
+**Exemplo:**
+
+```
+Digite a matricula do usuario: 1000
+
+╔═══════════════════════════════════════════════════╗
+║       👤 INFORMAÇÕES DO USUÁRIO 👤                ║
+╠═══════════════════════════════════════════════════╣
+║ [Matrícula]........  1000                         ║
+║ [Nome].............  João Silva                   ║
+║ [Curso]............  Engenharia de Software       ║
+║ [Telefone].........  (11) 98765-4321              ║
+║ [Data Cadastro]....  07/12/2025                   ║
+╚═══════════════════════════════════════════════════╝
+```
+
+---
+
+## ❓ Perguntas Frequentes (FAQ)
+
+### 1. **Como saber o código de um empréstimo?**
+
+O código do empréstimo é fornecido no momento da realização do empréstimo. Guarde este número para consultas futuras. Você também pode listar todos os empréstimos ativos (opção 6).
+
+### 2. **Posso renovar um empréstimo atrasado?**
+
+Não. Empréstimos atrasados devem ser devolvidos primeiro. Após a devolução, você pode realizar um novo empréstimo.
+
+### 3. **Quantas vezes posso renovar um empréstimo?**
+
+O sistema permite renovações ilimitadas, desde que o empréstimo não esteja atrasado.
+
+### 4. **O que acontece se eu cadastrar um livro duplicado?**
+
+O sistema verifica:
+
+- **Código duplicado**: Não permite cadastro
+- **Título duplicado**: Não permite cadastro
+- **Título + Autor duplicado**: Pergunta se deseja cadastrar mesmo assim (pode ser nova edição)
+
+### 5. **Como funciona o cálculo de matrículas?**
+
+As matrículas são geradas automaticamente começando em 1000 e incrementando sequencialmente (1000, 1001, 1002, etc.).
+
+### 6. **Onde os dados são salvos?**
+
+Os dados são salvos em arquivos de texto:
+
+- `livros.txt` - Cadastro de livros
+- `usuarios.txt` - Cadastro de usuários
+- `emprestimos.txt` - Histórico de empréstimos
+
+### 7. **O que acontece se o arquivo de dados for corrompido?**
+
+O sistema cria backups automáticos durante atualizações:
+
+- `livros_backup.txt`
+- `emprestimos_backup.txt`
+
+### 8. **Posso emprestar o mesmo livro para vários usuários?**
+
+Sim, desde que haja exemplares disponíveis. O sistema controla automaticamente a quantidade disponível.
+
+---
+
+## 🔧 Solução de Problemas
+
+### Problema: "Erro ao abrir o arquivo"
+
+**Possíveis causas:**
+
+- Arquivo não existe
+- Permissões insuficientes
+- Disco cheio
+
+**Solução:**
+
+1. Verifique se os arquivos `.txt` existem no diretório
+2. Execute o sistema com permissões adequadas
+3. Verifique espaço em disco
+
+---
+
+### Problema: "Livro não encontrado"
+
+**Possíveis causas:**
+
+- Livro não foi cadastrado
+- Erro de digitação no código/título/autor
+- Busca case-sensitive
+
+**Solução:**
+
+1. Liste todos os livros disponíveis (opção 5)
+2. Verifique a grafia exata do título/autor
+3. Use a busca por código para maior precisão
+
+---
+
+### Problema: "Matrícula não encontrada"
+
+**Possíveis causas:**
+
+- Usuário não foi cadastrado
+- Matrícula digitada incorretamente
+
+**Solução:**
+
+1. Pesquise o usuário por matrícula (opção 12)
+2. Cadastre o usuário se necessário (opção 2)
+3. Verifique o número da matrícula
+
+---
+
+### Problema: "Livro indisponível"
+
+**Possíveis causas:**
+
+- Todos os exemplares estão emprestados
+- Status do livro está como INDISPONIVEL
+
+**Solução:**
+
+1. Aguarde devoluções
+2. Verifique empréstimos ativos (opção 6)
+3. Pesquise o livro para ver quantos exemplares existem
+
+---
+
+### Problema: "Não foi possível renovar o empréstimo"
+
+**Possíveis causas:**
+
+- Empréstimo está atrasado
+- Empréstimo já foi devolvido
+- Código de empréstimo incorreto
+
+**Solução:**
+
+1. Verifique se há atraso na devolução
+2. Confirme o código do empréstimo
+3. Se atrasado, faça a devolução primeiro
+
+---
+
+## 📞 Suporte
+
+Para dúvidas adicionais ou reportar problemas:
+
+- Consulte a documentação técnica em `BIBLIOTECA.md`
+- Entre em contato com o administrador do sistema
+
+---
+
+## 📝 Notas Finais
+
+- ✅ Sempre guarde os códigos de empréstimo
+- ✅ Respeite os prazos de devolução
+- ✅ Faça backup regular dos arquivos `.txt`
+- ✅ Digite as informações com atenção para evitar erros
+
+**Versão do Manual:** 1.0  
+**Última Atualização:** 07/12/2025
+
+---
+
+**📚 Bom uso do Sistema de Biblioteca! 📚**
